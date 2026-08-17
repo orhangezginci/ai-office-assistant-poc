@@ -29,7 +29,7 @@ export default function App() {
   const runSimulation = async (transcript: string) => {
     setLoading(true);
     try {
-      const response = await fetch('http://localhost:8000/api/v1/calls/simulate', {
+      const response = await await fetch('/api/v1/calls/simulate', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ transcript })
@@ -37,7 +37,7 @@ export default function App() {
       const data = await response.json();
       setCurrentCase(data);
       
-      const casesRes = await fetch('http://localhost:8000/api/v1/cases');
+      const casesRes = await await fetch('/api/v1/cases');
       const casesData = await casesRes.json();
       setAllCases(casesData);
     } catch (err) {
@@ -50,7 +50,7 @@ export default function App() {
 
   const approveCase = async (caseId: string) => {
     try {
-      const response = await fetch(`http://localhost:8000/api/v1/cases/${caseId}/approve`, {
+      const response = await fetch(`await fetch('/api/v1/cases/${caseId}/approve`, {
         method: 'POST'
       });
       const data = await response.json();
